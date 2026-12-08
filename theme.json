@@ -2,7 +2,7 @@
     "name": "kizmath/website",
     "displayName": "Kizmath",
     "description": "The Magna CMS marketing-site theme: indigo-on-ink hero bands, grid-and-mesh backdrops, terminal mockups and card grids. Every band is real page-builder blocks styled through section classes — no raw HTML, no bespoke templates.",
-    "version": "1.0.4",
+    "version": "1.0.5",
     "author": "Magna CMS",
     "license": "MIT",
     "compat": {

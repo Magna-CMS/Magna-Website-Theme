@@ -387,7 +387,7 @@
             border: 1px solid rgba(165, 180, 252, 0.35); border-radius: 6px; line-height: 1.2;
         }
         [data-header].scrolled .magna-logo__link .cms { -webkit-text-fill-color: var(--accent); border-color: var(--border); }
-        [data-header] .magna-nav__list { display: flex; align-items: center; gap: clamp(18px, 2.2vw, 34px); list-style: none; }
+        [data-header] .magna-nav__list { display: flex; align-items: center; gap: clamp(16px, 1.7vw, 30px); list-style: none; }
         [data-header] .magna-nav__list--depth-1 { display: none; }
         [data-header] .magna-nav__item a { white-space: nowrap; position: relative; color: rgba(255, 255, 255, 0.75); font-size: 14px; font-weight: 500; transition: color 0.25s; padding: 4px 0; }
         [data-header] .magna-nav__item a::after { content: ""; position: absolute; left: 0; bottom: -2px; width: 0; height: 2px; background: var(--accent); transition: width 0.3s var(--ease); }
@@ -411,15 +411,15 @@
             position: fixed; inset: 0; z-index: 1100;
             background: linear-gradient(160deg, #0f1330 0%, #070a18 100%);
             display: flex; flex-direction: column; padding: 20px 26px 34px;
-            opacity: 0; visibility: hidden; transform: translateY(-10px);
-            transition: opacity 0.45s var(--ease), visibility 0.45s var(--ease), transform 0.45s var(--ease);
+            visibility: hidden; clip-path: inset(0 0 100% 0);
+            transition: clip-path 0.45s var(--ease), visibility 0s linear 0.45s;
         }
         .mobile-menu::before {
             content: ""; position: absolute; inset: 0; pointer-events: none;
             background: radial-gradient(420px circle at 88% 10%, rgba(99, 102, 241, 0.20), transparent 55%),
                         radial-gradient(380px circle at 0% 100%, rgba(79, 172, 254, 0.10), transparent 50%);
         }
-        .mobile-menu.open { opacity: 1; visibility: visible; transform: translateY(0); }
+        .mobile-menu.open { visibility: visible; clip-path: inset(0 0 0 0); transition: clip-path 0.45s var(--ease), visibility 0s; }
         .mm-top { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; padding-bottom: 8px; }
         .mm-top .logo { display: inline-flex; align-items: center; gap: 11px; font-family: var(--serif); font-size: 24px; font-weight: 700; color: #fff; letter-spacing: -0.04em; }
         .mm-top .logo .logo-mark { width: 34px; height: 34px; }
@@ -431,7 +431,10 @@
         }
         .mm-close:hover { background: rgba(99, 102, 241, 0.16); border-color: var(--accent); color: var(--accent-3); transform: rotate(90deg); }
         .mm-close svg { width: 20px; height: 20px; }
-        .mm-links { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; justify-content: center; overflow-y: auto; }
+        .mm-links { position: relative; z-index: 1; flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-start; overflow-y: auto; overscroll-behavior: contain; }
+        /* Auto margins centre a short list but, unlike justify-content, never push a long one out of reach. */
+        .mm-links > :first-child { margin-top: auto; }
+        .mm-links > :last-child { margin-bottom: auto; }
         .mm-links a, .mm-links summary {
             display: flex; align-items: center; gap: 18px; padding: 14px 2px; color: #f1f5f9;
             font-family: var(--serif); font-size: clamp(24px, 7vw, 32px); font-weight: 700; letter-spacing: -0.03em;
@@ -634,7 +637,7 @@
 
         /* ---- PLUGINS (soft band, numbered steps). ---- */
         .magna-section.plugins { background: var(--bg-soft); overflow: hidden; }
-        .magna-section.plugins .magna-features--icon-grid .magna-features__track { grid-template-columns: repeat(3, 1fr); gap: 0; }
+        .magna-section.plugins .magna-features--icon-grid .magna-features__track { grid-template-columns: repeat(3, 1fr); gap: 56px 0; }
         .magna-section.plugins .magna-features--icon-grid .magna-features__item {
             background: transparent; border: none; border-radius: 0; padding: 0 26px; text-align: center; overflow: visible;
         }
@@ -655,26 +658,74 @@
         .magna-section.plugins .magna-block--features + .magna-block--text { max-width: 720px; margin: 56px auto 0; text-align: center; }
         .magna-section.plugins .magna-block--features + .magna-block--text p { font-size: 15px; }
 
-        /* ---- BUILDER (white split; the mock is drawn by the theme). ---- */
-        .magna-section.builder { background: var(--bg-white); border-top: 1px solid var(--border); }
-        .magna-section.builder-grid .magna-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
-        .magna-section.builder-grid .magna-columns::before {
-            content: ""; display: block; min-height: 360px; border: 1px solid var(--border);
-            border-radius: var(--rad-lg); box-shadow: var(--shadow-lg);
-            background:
-                radial-gradient(circle 5.5px at 18px 20px, #f87171 97%, transparent),
-                radial-gradient(circle 5.5px at 36px 20px, #fbbf24 97%, transparent),
-                radial-gradient(circle 5.5px at 54px 20px, #34d399 97%, transparent),
-                linear-gradient(var(--bg-soft), var(--bg-soft)) 0 0 / 100% 40px no-repeat,
-                linear-gradient(var(--bg-main), var(--bg-main)) 0 40px / 64px 100% no-repeat,
-                linear-gradient(var(--accent-light), var(--accent-light)) 86px 62px / calc(100% - 108px) 92px no-repeat,
-                linear-gradient(var(--bg-main), var(--bg-main)) 86px 170px / calc(33% - 44px) 66px no-repeat,
-                linear-gradient(var(--bg-main), var(--bg-main)) calc(33% + 54px) 170px / calc(33% - 44px) 66px no-repeat,
-                linear-gradient(var(--bg-main), var(--bg-main)) calc(66% + 22px) 170px / calc(33% - 44px) 66px no-repeat,
-                linear-gradient(var(--bg-main), var(--bg-main)) 86px 252px / calc(100% - 108px) 56px no-repeat,
-                var(--bg-white);
+        /* ---- BUILDER (a dark band in the light middle; the layout script
+           draws the editor picture). ---- */
+        .magna-section.builder { background: var(--bg-dark); color: #fff; overflow: hidden; }
+        .magna-section.builder::before {
+            content: ""; position: absolute; inset: 0; pointer-events: none;
+            background: radial-gradient(720px circle at 15% 60%, rgba(139, 92, 246, 0.16), transparent 55%),
+                        radial-gradient(520px circle at 90% 10%, rgba(79, 172, 254, 0.08), transparent 55%);
         }
+        .magna-section.builder .magna-heading h2, .magna-section.builder .magna-prose h2 { color: #fff; }
+        .magna-section.builder .magna-prose h2 em { color: #a5b4fc; }
+        .magna-section.builder .magna-prose > p { color: #c3c8de; }
+        .magna-section.builder .magna-heading h6 { background: rgba(255, 255, 255, 0.08); color: var(--accent-3); border-color: rgba(255, 255, 255, 0.14); }
+        .magna-section.builder .magna-heading h6::before { background: var(--accent-3); }
+        .magna-section.builder .magna-features--horizontal-list .magna-features__item--bare .magna-features__title { color: #e8eaf6; }
+        .magna-section.builder .magna-features--horizontal-list .magna-features__item--bare .magna-features__icon { color: var(--accent-3); }
+        .magna-section.builder-grid .magna-columns { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 64px; align-items: center; }
         .magna-section.builder .magna-features--horizontal-list .magna-features__track { gap: 12px; }
+
+        /* The mock: a dark browser window round a three-pane editor. */
+        .bmock {
+            position: relative; border-radius: var(--rad-lg); overflow: hidden; background: #0b0e22;
+            border: 1px solid rgba(255, 255, 255, 0.10); font-family: var(--sans); color: #d6daec;
+            box-shadow: 0 40px 100px -30px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(99, 102, 241, 0.10), 0 30px 90px -40px rgba(99, 102, 241, 0.55);
+        }
+        .bm-bar { display: flex; align-items: center; gap: 12px; height: 42px; padding: 0 14px; background: rgba(255, 255, 255, 0.035); border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+        .bm-dots { display: flex; gap: 7px; }
+        .bm-dots i { width: 11px; height: 11px; border-radius: 50%; background: #f87171; }
+        .bm-dots i:nth-child(2) { background: #fbbf24; }
+        .bm-dots i:nth-child(3) { background: #34d399; }
+        .bm-url { flex: 1; height: 24px; border-radius: 7px; background: rgba(255, 255, 255, 0.05); font: 11px/24px var(--mono); color: #9aa1c0; padding: 0 10px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+        .bm-pub { font-size: 11px; font-weight: 700; color: #fff; padding: 5px 12px; border-radius: 100px; background: linear-gradient(120deg, var(--accent), var(--accent-2)); }
+        .bm-body { display: grid; grid-template-columns: 104px 1fr 128px; min-height: 340px; }
+        .bm-pane { padding: 14px 10px; border-right: 1px solid rgba(255, 255, 255, 0.06); }
+        .bm-pane:last-child { border-right: 0; border-left: 1px solid rgba(255, 255, 255, 0.06); }
+        .bm-h { font-size: 9.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #8e95b3; margin: 0 2px 10px; }
+        .bm-blk { display: flex; align-items: center; gap: 7px; font-size: 11px; padding: 7px 8px; border-radius: 8px; color: #b4bad2; border: 1px solid rgba(255, 255, 255, 0.06); background: rgba(255, 255, 255, 0.025); margin-bottom: 6px; }
+        .bm-blk b { width: 12px; height: 12px; border-radius: 3px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); opacity: 0.85; flex-shrink: 0; }
+        .bm-blk.drag { border-color: rgba(79, 172, 254, 0.6); color: #fff; background: rgba(79, 172, 254, 0.10); animation: bm-drag 3.6s var(--ease) infinite; }
+        @keyframes bm-drag { 0%, 100% { transform: translate(0, 0); } 45%, 60% { transform: translate(14px, -6px); box-shadow: 0 12px 26px -8px rgba(79, 172, 254, 0.6); } }
+        .bm-canvas { padding: 16px; background: radial-gradient(400px circle at 50% 0%, rgba(99, 102, 241, 0.10), transparent 60%); }
+        .bm-sec { position: relative; border: 1px dashed rgba(255, 255, 255, 0.12); border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+        .bm-sec.sel { border: 1.5px solid var(--accent-3); box-shadow: 0 0 0 4px rgba(79, 172, 254, 0.10); }
+        .bm-chip { position: absolute; top: -9px; left: 10px; font: 600 9.5px/1 var(--mono); padding: 4px 7px; border-radius: 5px; background: var(--accent-3); color: #06122a; }
+        .bm-hero-t { height: 12px; width: 72%; border-radius: 4px; background: linear-gradient(90deg, #fff, #a5b4fc); margin-bottom: 8px; }
+        .bm-hero-t.s { width: 48%; background: linear-gradient(90deg, var(--accent-3), var(--accent-2)); }
+        .bm-line { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.14); margin: 6px 0; }
+        .bm-line.w2 { width: 86%; } .bm-line.w3 { width: 64%; }
+        .bm-btns { display: flex; gap: 7px; margin-top: 12px; }
+        .bm-btns i { height: 18px; width: 62px; border-radius: 100px; background: linear-gradient(120deg, var(--accent), var(--accent-2)); }
+        .bm-btns i + i { background: transparent; border: 1px solid rgba(255, 255, 255, 0.25); width: 52px; }
+        .bm-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .bm-card { border-radius: 8px; padding: 9px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.07); }
+        .bm-card b { display: block; width: 16px; height: 16px; border-radius: 5px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); margin-bottom: 7px; }
+        .bm-field { margin-bottom: 11px; }
+        .bm-field span { display: block; font-size: 9.5px; color: #9aa1c0; margin-bottom: 5px; }
+        .bm-input { height: 22px; border-radius: 6px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08); font: 10px/20px var(--sans); color: #d6daec; padding: 0 7px; overflow: hidden; white-space: nowrap; }
+        .bm-seg { display: flex; gap: 3px; }
+        .bm-seg i { flex: 1; height: 20px; border-radius: 5px; background: rgba(255, 255, 255, 0.05); }
+        .bm-seg i.on { background: rgba(79, 172, 254, 0.25); box-shadow: inset 0 0 0 1px rgba(79, 172, 254, 0.6); }
+        .bm-sw { display: flex; gap: 5px; }
+        .bm-sw i { width: 18px; height: 18px; border-radius: 50%; background: var(--accent); }
+        .bm-sw i:nth-child(2) { background: var(--accent-2); } .bm-sw i:nth-child(3) { background: var(--accent-3); box-shadow: 0 0 0 2px #0b0e22, 0 0 0 3.5px var(--accent-3); } .bm-sw i:nth-child(4) { background: #f355da; }
+        /* Without scripts the grid cell keeps a quiet dark frame. */
+        html:not(.js) .magna-section.builder-grid .magna-columns::before {
+            content: ""; display: block; min-height: 360px; border-radius: var(--rad-lg);
+            border: 1px solid rgba(255, 255, 255, 0.10); background: #0b0e22;
+        }
+
 
         /* ---- AUDIENCES (two big cards built from containers). ---- */
         .magna-section.audiences { background: var(--bg-main); }
@@ -740,6 +791,30 @@
         .magna-chrome--footer .magna-nav__item a:hover { color: var(--accent-3); padding-left: 5px; }
         .magna-chrome--footer .magna-nav__description { display: none; }
 
+        /* Social icons: the nav in the footer's brand column. The icon follows
+           the link's address, so an editor adds one by adding a menu row; a
+           row with no address yet stays hidden. The label stays the link's
+           accessible name. */
+        .magna-chrome--footer .footer-main .magna-column:first-child .magna-nav__list { display: flex; gap: 10px; margin-top: 6px; }
+        .magna-chrome--footer .footer-main .magna-column:first-child .magna-nav__item a {
+            display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px;
+            border-radius: 50%; border: 1px solid var(--border-dark); color: var(--text-light);
+            font-size: 0; line-height: 0; padding: 0; transition: all 0.3s var(--ease);
+        }
+        .magna-chrome--footer .footer-main .magna-column:first-child .magna-nav__item a::before {
+            content: ""; width: 18px; height: 18px; background-color: currentColor;
+            -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat;
+        }
+        .magna-chrome--footer .footer-main .magna-column:first-child .magna-nav__item a:hover,
+        .magna-chrome--footer .footer-main .magna-column:first-child .magna-nav__item a:focus-visible {
+            background: var(--accent); border-color: var(--accent); color: #fff; padding: 0; transform: translateY(-3px);
+        }
+        .magna-chrome--footer .footer-main .magna-column:first-child .magna-nav__item:has(> a[href=""]),
+        .magna-chrome--footer .footer-main .magna-column:first-child .magna-nav__item:has(> a[href="#"]) { display: none; }
+        .magna-chrome--footer a[href*="github.com"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z'/%3E%3C/svg%3E"); }
+        .magna-chrome--footer a[href*="facebook.com"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07Z'/%3E%3C/svg%3E"); }
+        .magna-chrome--footer a[href*="linkedin.com"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z'/%3E%3C/svg%3E"); }
+
         /* Fallback footer (no part designed yet). */
         .footer-fallback { background: var(--bg-darker); color: var(--text-light); padding: 48px 32px; text-align: center; font-size: 14px; }
 
@@ -757,6 +832,8 @@
             .logo-run { animation: none !important; stroke: none; }
             .magna-section.hero .magna-container::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3ClinearGradient id='g' x1='0' y1='0' x2='34' y2='34' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3Cpath d='M17 1 31 9v16l-14 8L3 25V9l14-8Z' stroke='url(%23g)' stroke-width='2.4' fill='rgba(99,102,241,.06)'/%3E%3Cpath d='M10 23V11.5l7 6 7-6V23' stroke='url(%23g)' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E") center / contain no-repeat; }
             .scroll-hint .mouse::before { animation: none !important; }
+            .bm-blk.drag { animation: none !important; }
+            .mobile-menu { transition: none !important; }
             html.js main .magna-section { opacity: 1 !important; transform: none !important; transition: none !important; }
         }
 
@@ -770,6 +847,7 @@
             .magna-section.headless-grid .magna-columns,
             .magna-section.builder-grid .magna-columns { display: grid; grid-template-columns: 1fr; gap: 40px; }
             .magna-section.builder-grid .magna-columns::before { display: none; }
+            .bmock { max-width: 620px; }
             .magna-features--icon-grid .magna-features__track { grid-template-columns: repeat(2, 1fr); }
             .magna-section.cases .magna-features--icon-grid .magna-features__track { grid-template-columns: repeat(2, 1fr); }
             .magna-section.plugins .magna-features--icon-grid .magna-features__track { grid-template-columns: 1fr; gap: 40px; }
@@ -780,7 +858,7 @@
             [data-header] .magna-column { flex: 0 0 auto !important; }
             [data-header] .magna-columns { justify-content: space-between; }
         }
-        @media (max-width: 1100px) {
+        @media (max-width: 1240px) {
             [data-header] nav, [data-header] .magna-nav, [data-header] .magna-block--button, [data-header] .magna-column:nth-child(2), [data-header] .magna-column:last-child { display: none; }
             .hamburger { display: flex; }
         }
@@ -806,6 +884,8 @@
             .magna-section.cta { padding: 90px 0; }
             .magna-chrome--footer .magna-section.footer-main .magna-column { flex: 1 1 100% !important; }
             .to-top { bottom: 20px; right: 20px; width: 46px; height: 46px; }
+            .bm-body { grid-template-columns: 1fr; min-height: 0; }
+            .bm-pane { display: none; }
         }
     </style>
 @endverbatim
@@ -978,6 +1058,49 @@
                     });
                     hero.appendChild(hint);
                 }
+
+                /* The builder band's picture: a three-pane editor drawn in markup,
+                   so it stays sharp, follows the tokens and needs no image file. */
+                document.querySelectorAll('main .magna-section.builder-grid > .magna-section__inner > .magna-columns').forEach(function (cols) {
+                    if (cols.querySelector('.bmock')) { return; }
+                    var mock = document.createElement('div');
+                    mock.className = 'bmock';
+                    mock.setAttribute('aria-hidden', 'true');
+                    mock.innerHTML =
+                        '<div class="bm-bar"><span class="bm-dots"><i></i><i></i><i></i></span>' +
+                        '<span class="bm-url">Pages \u203a Home \u203a Builder</span><span class="bm-pub">Publish</span></div>' +
+                        '<div class="bm-body">' +
+                          '<div class="bm-pane"><div class="bm-h">Blocks</div>' +
+                            '<div class="bm-blk"><b></b>Heading</div><div class="bm-blk"><b></b>Text</div>' +
+                            '<div class="bm-blk drag"><b></b>Features</div><div class="bm-blk"><b></b>Button</div>' +
+                            '<div class="bm-blk"><b></b>FAQ</div><div class="bm-blk"><b></b>Code</div></div>' +
+                          '<div class="bm-canvas">' +
+                            '<div class="bm-sec sel"><span class="bm-chip">section \u00b7 hero</span>' +
+                              '<div class="bm-hero-t"></div><div class="bm-hero-t s"></div>' +
+                              '<div class="bm-line w2"></div><div class="bm-line w3"></div>' +
+                              '<div class="bm-btns"><i></i><i></i></div></div>' +
+                            '<div class="bm-sec"><div class="bm-cols">' +
+                              '<div class="bm-card"><b></b><div class="bm-line"></div><div class="bm-line w3"></div></div>' +
+                              '<div class="bm-card"><b></b><div class="bm-line"></div><div class="bm-line w3"></div></div>' +
+                              '<div class="bm-card"><b></b><div class="bm-line"></div><div class="bm-line w3"></div></div>' +
+                            '</div></div>' +
+                            '<div class="bm-sec"><div class="bm-line w2"></div><div class="bm-line w3"></div></div>' +
+                          '</div>' +
+                          '<div class="bm-pane"><div class="bm-h">Section</div>' +
+                            '<div class="bm-field"><span>CSS class</span><div class="bm-input">hero</div></div>' +
+                            '<div class="bm-field"><span>Columns</span><div class="bm-seg"><i></i><i class="on"></i><i></i></div></div>' +
+                            '<div class="bm-field"><span>Accent</span><div class="bm-sw"><i></i><i></i><i></i><i></i></div></div>' +
+                            '<div class="bm-field"><span>Anchor</span><div class="bm-input">#get-started</div></div></div>' +
+                        '</div>';
+                    cols.insertBefore(mock, cols.firstChild);
+                });
+
+                /* Social rows with no address yet are hidden by CSS; take them out
+                   of the document too, so nothing can reach a dead link. */
+                document.querySelectorAll('.magna-chrome--footer .footer-main .magna-column:first-child .magna-nav__item > a').forEach(function (a) {
+                    var href = (a.getAttribute('href') || '').trim();
+                    if (href === '' || href === '#') { a.parentElement.remove(); }
+                });
 
                 var header = document.querySelector('[data-header]');
                 var progress = document.querySelector('[data-progress]');

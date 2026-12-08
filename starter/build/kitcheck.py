@@ -12,7 +12,7 @@ that passes converts cleanly on a real install:
     kit never depends on a plugin that is not installed;
   - every section cssClass token is in the theme's styled vocabulary;
   - every internal link resolves to a kit page, a page anchor, or a path a
-    named plugin serves (PLUGIN_PATHS).
+    named plugin serves (PLUGIN_PATHS: /docs, /store).
 
 Usage: python kitcheck.py [path/to/kit.json]
 """
@@ -55,7 +55,7 @@ MAX_DEPTH = 6
 # website runs magna-cms/docs, which mounts the documentation at /docs; on a
 # site without that plugin these links would 404, which is why the list is
 # explicit instead of "anything goes".
-PLUGIN_PATHS = {"docs"}
+PLUGIN_PATHS = {"docs", "store"}
 
 errors: list[str] = []
 warnings: list[str] = []
