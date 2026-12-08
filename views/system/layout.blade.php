@@ -370,6 +370,23 @@
         /* Over a dark hero the header text is light; scrolled it flips. */
         [data-header] .magna-logo__link { color: #fff; }
         [data-header].scrolled .magna-logo__link { color: var(--text-main); }
+
+        /* The header carries the name alone: no mark, a gradient wordmark and a CMS chip. */
+        [data-header] .logo-mark { display: none; }
+        [data-header] .magna-logo__link { font-size: 26px; letter-spacing: -0.045em; gap: 0; }
+        [data-header] .magna-logo__link > span {
+            background: linear-gradient(100deg, #ffffff 0%, #dfe2ff 45%, #a5b4fc 100%);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        [data-header].scrolled .magna-logo__link > span {
+            background-image: linear-gradient(100deg, var(--text-main) 0%, var(--accent) 70%, var(--accent-2) 100%);
+        }
+        [data-header] .magna-logo__link .cms {
+            -webkit-text-fill-color: var(--accent-3); background: none;
+            font-size: 11.5px; font-weight: 600; letter-spacing: 0.2em; margin: 3px 0 0 8px; padding: 3px 6px 3px 8px;
+            border: 1px solid rgba(165, 180, 252, 0.35); border-radius: 6px; line-height: 1.2;
+        }
+        [data-header].scrolled .magna-logo__link .cms { -webkit-text-fill-color: var(--accent); border-color: var(--border); }
         [data-header] .magna-nav__list { display: flex; align-items: center; gap: clamp(18px, 2.2vw, 34px); list-style: none; }
         [data-header] .magna-nav__list--depth-1 { display: none; }
         [data-header] .magna-nav__item a { white-space: nowrap; position: relative; color: rgba(255, 255, 255, 0.75); font-size: 14px; font-weight: 500; transition: color 0.25s; padding: 4px 0; }
@@ -484,13 +501,28 @@
         }
         .magna-section.hero .magna-container::before {
             content: ""; display: block; width: 116px; height: 116px; margin: 6px auto 22px;
-            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3ClinearGradient id='g' x1='0' y1='0' x2='34' y2='34' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3Cpath d='M17 1 31 9v16l-14 8L3 25V9l14-8Z' stroke='url(%23g)' stroke-width='2.4' fill='rgba(99,102,241,.06)'/%3E%3Cpath d='M10 23V11.5l7 6 7-6V23' stroke='url(%23g)' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E") center / contain no-repeat;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cstyle%3E.r%7Bstroke-dasharray:28 56;stroke-dashoffset:84;animation:r 2s cubic-bezier(.25,1,.5,1) infinite%7D%40keyframes r%7B0%25%7Bstroke-dasharray:15 69;stroke-dashoffset:84%7D40%25%7Bstroke-dasharray:38 46%7D100%25%7Bstroke-dasharray:15 69;stroke-dashoffset:0%7D%7D%3C/style%3E%3ClinearGradient id='g' x1='0' y1='0' x2='34' y2='34' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3ClinearGradient id='n' x1='0' y1='0' x2='34' y2='34' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%2300f2fe'/%3E%3Cstop offset='.5' stop-color='%234facfe'/%3E%3Cstop offset='1' stop-color='%23f355da'/%3E%3C/linearGradient%3E%3Cpath d='M17 1 31 9v16l-14 8L3 25V9l14-8Z' stroke='url(%23g)' stroke-width='2.4' fill='rgba(99,102,241,.06)'/%3E%3Cpath class='r' d='M17 1 31 9v16l-14 8L3 25V9l14-8Z' stroke='url(%23n)' stroke-width='2.6' stroke-linecap='round' fill='none'/%3E%3Cpath d='M10 23V11.5l7 6 7-6V23' stroke='url(%23g)' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E") center / contain no-repeat;
             filter: drop-shadow(0 0 34px rgba(99, 102, 241, 0.45));
         }
         .magna-section.hero .magna-container .magna-heading h6 { margin-bottom: 6px; }
         .magna-section.hero .magna-container .magna-heading h3 { font-size: 23px; color: #fff; font-weight: 600; margin-bottom: 22px; }
         .magna-section.hero .magna-container .magna-features__track { display: grid; gap: 12px; text-align: left; border-top: 1px solid rgba(255, 255, 255, 0.12); padding-top: 24px; }
         .magna-section.hero .magna-container .magna-features__item--bare .magna-features__title { font-size: 14px; color: #d6daec; font-weight: 500; }
+
+        /* Scroll hint: the original site's mouse with a falling wheel, under a full hero. */
+        .scroll-hint {
+            position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); z-index: 3;
+            display: flex; flex-direction: column; align-items: center; gap: 8px;
+            color: #8b91ad; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; text-decoration: none;
+            transition: color 0.25s;
+        }
+        .scroll-hint:hover { color: #fff; }
+        .scroll-hint .mouse { display: block; width: 24px; height: 38px; border: 2px solid rgba(255, 255, 255, 0.3); border-radius: 14px; position: relative; }
+        .scroll-hint .mouse::before {
+            content: ""; position: absolute; top: 7px; left: 50%; transform: translateX(-50%);
+            width: 4px; height: 8px; background: var(--accent-3); border-radius: 2px; animation: scroll-wheel 1.6s infinite;
+        }
+        @keyframes scroll-wheel { 0% { opacity: 1; top: 7px; } 70% { opacity: 0; top: 18px; } 100% { opacity: 0; } }
 
         /* Short hero for inner pages and the 404. */
         .magna-section.hero.short { min-height: 0; padding: 170px 0 80px; }
@@ -723,6 +755,8 @@
             html { scroll-behavior: auto; }
             .magna-section.trust .magna-features__track, .magna-heading h6::before { animation: none !important; }
             .logo-run { animation: none !important; stroke: none; }
+            .magna-section.hero .magna-container::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3ClinearGradient id='g' x1='0' y1='0' x2='34' y2='34' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3Cpath d='M17 1 31 9v16l-14 8L3 25V9l14-8Z' stroke='url(%23g)' stroke-width='2.4' fill='rgba(99,102,241,.06)'/%3E%3Cpath d='M10 23V11.5l7 6 7-6V23' stroke='url(%23g)' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E") center / contain no-repeat; }
+            .scroll-hint .mouse::before { animation: none !important; }
             html.js main .magna-section { opacity: 1 !important; transform: none !important; transition: none !important; }
         }
 
@@ -740,6 +774,7 @@
             .magna-section.cases .magna-features--icon-grid .magna-features__track { grid-template-columns: repeat(2, 1fr); }
             .magna-section.plugins .magna-features--icon-grid .magna-features__track { grid-template-columns: 1fr; gap: 40px; }
             .magna-section.hero { min-height: 0; padding-bottom: 70px; }
+            .scroll-hint { display: none; }
             .magna-chrome--footer .magna-section.footer-main .magna-columns { flex-wrap: wrap; }
             .magna-chrome--footer .magna-section.footer-main .magna-column { flex: 1 1 40% !important; }
             [data-header] .magna-column { flex: 0 0 auto !important; }
@@ -928,6 +963,22 @@
             }
 
             ready(function () {
+                // The scroll hint lives in the layout, so every full-height hero gets it
+                // without the kit having to carry markup for it.
+                var hero = document.querySelector('main .magna-section.hero:not(.short)');
+                if (hero && hero.nextElementSibling && !hero.querySelector('.scroll-hint')) {
+                    var hint = document.createElement('a');
+                    hint.className = 'scroll-hint';
+                    hint.href = '#';
+                    hint.setAttribute('aria-label', 'Scroll to the next section');
+                    hint.innerHTML = '<span class="mouse" aria-hidden="true"></span><span>Scroll</span>';
+                    hint.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        hero.nextElementSibling.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+                    });
+                    hero.appendChild(hint);
+                }
+
                 var header = document.querySelector('[data-header]');
                 var progress = document.querySelector('[data-progress]');
                 var toTop = document.querySelector('[data-to-top]');
