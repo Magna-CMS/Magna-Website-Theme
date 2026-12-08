@@ -194,6 +194,13 @@
            ============================================================ */
         .magna-logo__link { display: inline-flex; align-items: center; gap: 11px; font-family: var(--serif); font-size: 24px; font-weight: 700; letter-spacing: -0.04em; color: var(--text-main); transition: color 0.4s var(--ease); }
         .magna-logo .logo-mark { width: 34px; height: 34px; flex-shrink: 0; }
+        /* The mark's neon line chases round the hexagon, as in the original site. */
+        .logo-run { stroke-dasharray: 28 56; stroke-dashoffset: 84; animation: logo-run 2s cubic-bezier(0.25, 1, 0.5, 1) infinite; }
+        @keyframes logo-run {
+            0%   { stroke-dasharray: 15 69; stroke-dashoffset: 84; }
+            40%  { stroke-dasharray: 38 46; }
+            100% { stroke-dasharray: 15 69; stroke-dashoffset: 0; }
+        }
         .magna-logo .cms { font-weight: 500; color: var(--accent-3); font-size: 15px; margin-left: 2px; letter-spacing: 0.08em; text-transform: uppercase; align-self: center; margin-top: 4px; }
 
         /* ============================================================
@@ -354,7 +361,8 @@
         [data-header] .magna-section__inner { padding: 0 32px; }
         [data-header] .magna-columns { display: flex; flex-wrap: nowrap; align-items: center; gap: 24px; }
         [data-header] .magna-column { display: flex; align-items: center; }
-        [data-header] .magna-column:nth-child(2) { justify-content: center; }
+        [data-header] .magna-column:nth-child(2) { justify-content: center; flex: 1 1 auto !important; min-width: 0; }
+        [data-header] .magna-column:first-child, [data-header] .magna-column:last-child { flex: 0 0 auto !important; }
         [data-header] .magna-column:last-child { justify-content: flex-end; }
         [data-header] .magna-block + .magna-block { margin-top: 0; }
         [data-header] .drawer-menu { display: none; }
@@ -362,9 +370,9 @@
         /* Over a dark hero the header text is light; scrolled it flips. */
         [data-header] .magna-logo__link { color: #fff; }
         [data-header].scrolled .magna-logo__link { color: var(--text-main); }
-        [data-header] .magna-nav__list { display: flex; gap: 34px; list-style: none; }
+        [data-header] .magna-nav__list { display: flex; align-items: center; gap: clamp(18px, 2.2vw, 34px); list-style: none; }
         [data-header] .magna-nav__list--depth-1 { display: none; }
-        [data-header] .magna-nav__item a { position: relative; color: rgba(255, 255, 255, 0.75); font-size: 14px; font-weight: 500; transition: color 0.25s; padding: 4px 0; }
+        [data-header] .magna-nav__item a { white-space: nowrap; position: relative; color: rgba(255, 255, 255, 0.75); font-size: 14px; font-weight: 500; transition: color 0.25s; padding: 4px 0; }
         [data-header] .magna-nav__item a::after { content: ""; position: absolute; left: 0; bottom: -2px; width: 0; height: 2px; background: var(--accent); transition: width 0.3s var(--ease); }
         [data-header] .magna-nav__item a:hover { color: #fff; }
         [data-header] .magna-nav__item a:hover::after, [data-header] .magna-nav__item a[aria-current="page"]::after { width: 100%; }
@@ -714,6 +722,7 @@
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             .magna-section.trust .magna-features__track, .magna-heading h6::before { animation: none !important; }
+            .logo-run { animation: none !important; stroke: none; }
             html.js main .magna-section { opacity: 1 !important; transform: none !important; transition: none !important; }
         }
 
@@ -735,6 +744,10 @@
             .magna-chrome--footer .magna-section.footer-main .magna-column { flex: 1 1 40% !important; }
             [data-header] .magna-column { flex: 0 0 auto !important; }
             [data-header] .magna-columns { justify-content: space-between; }
+        }
+        @media (max-width: 1100px) {
+            [data-header] nav, [data-header] .magna-nav, [data-header] .magna-block--button, [data-header] .magna-column:nth-child(2), [data-header] .magna-column:last-child { display: none; }
+            .hamburger { display: flex; }
         }
         @media (max-width: 680px) {
             .magna-section { padding: 80px 0; }
@@ -772,9 +785,15 @@
             <stop stop-color="#6366f1"/>
             <stop offset="1" stop-color="#8b5cf6"/>
         </linearGradient>
+        <linearGradient id="kiz-neon" x1="0" y1="0" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#00f2fe"/>
+            <stop offset="50%" stop-color="#4facfe"/>
+            <stop offset="100%" stop-color="#f355da"/>
+        </linearGradient>
     </defs>
     <symbol id="magna-mark" viewBox="0 0 34 34" stroke="none">
         <path d="M17 1 31 9v16l-14 8L3 25V9l14-8Z" stroke="url(#kiz-mg)" stroke-width="2.4" fill="rgba(99,102,241,.06)"/>
+        <path class="logo-run" d="M17 1 31 9v16l-14 8L3 25V9l14-8Z" stroke="url(#kiz-neon)" stroke-width="2.6" stroke-linecap="round" fill="none"/>
         <path d="M10 23V11.5l7 6 7-6V23" stroke="url(#kiz-mg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
     </symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
