@@ -11,7 +11,8 @@ that passes converts cleanly on a real install:
   - every block handle is one the site actually has (core + Pages), so the
     kit never depends on a plugin that is not installed;
   - every section cssClass token is in the theme's styled vocabulary;
-  - every internal link resolves to a kit page or a page anchor.
+  - every internal link resolves to a kit page, a page anchor, or a path a
+    named plugin serves (PLUGIN_PATHS).
 
 Usage: python kitcheck.py [path/to/kit.json]
 """
@@ -49,6 +50,12 @@ VOCABULARY = {
 }
 
 MAX_DEPTH = 6
+
+# Paths the site serves from a plugin rather than from a kit page. The Magna
+# website runs magna-cms/docs, which mounts the documentation at /docs; on a
+# site without that plugin these links would 404, which is why the list is
+# explicit instead of "anything goes".
+PLUGIN_PATHS = {"docs"}
 
 errors: list[str] = []
 warnings: list[str] = []
@@ -127,6 +134,10 @@ def internal_links(obj) -> list[str]:
 
 
 def main() -> None:
+    # Windows consoles default to a legacy code page that cannot print the
+    # result marks below; force UTF-8 so a failing check reports, not crashes.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     kit = json.loads(KIT.read_text(encoding="utf-8"))
 
     if kit.get("format") != "magna-site-kit" or kit.get("version") != 1:
@@ -152,7 +163,7 @@ def main() -> None:
         target = link.split("#", 1)[0].strip("/")
         if target == "":
             continue
-        if target not in slugs:
+        if target not in slugs and target.split("/", 1)[0] not in PLUGIN_PATHS:
             fail(f"internal link {link!r} resolves to no kit page")
 
     settings = kit.get("settings", {})

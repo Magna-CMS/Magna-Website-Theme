@@ -13,12 +13,12 @@ tokens.json                     design tokens, editable in Appearance → Design
 views/system/layout.blade.php   the page shell: all CSS and JS, inline
 views/blocks/features.blade.php status pills, tags, sprite icons, bare rows
 views/blocks/logo.blade.php     the hexagon mark and wordmark suffix
-starter/magna-website.json      the site kit: 11 pages, header/footer parts,
+starter/magna-website.json      the site kit: 14 pages, header/footer parts,
                                 5 menus, home and 404 settings — the single
                                 source of truth for the site's content
 starter/build/kitcheck.py       static checks that prove the kit against the
                                 renderer's rules before it is committed
-dist/kizmath-website-1.0.0.zip  the ready-to-upload theme package
+dist/kizmath-website-1.0.1.zip  the ready-to-upload theme package
 docs/screenshots/               the pages below, rendered by a real install
 docs/strategy/                  the original content-strategy notes (historic;
                                 they predate the claims re-audit)
@@ -47,16 +47,19 @@ A full-page capture of the home page is in
 
 The site kit uses **core and Pages blocks only** (heading, text, container,
 features, button, table, quote, callout, faq, code, nav, logo), so no other
-plugin is required to render any page.
+plugin is required to render any page. The menus and footer link to `/docs`,
+which the Magna website serves with the Docs plugin (`magna-cms/docs`); on a
+site without it, point those links somewhere else.
 
 ## Install
 
-Either upload **[`dist/kizmath-website-1.0.0.zip`](dist/kizmath-website-1.0.0.zip)**
-in **Admin → System → Themes → Upload theme**, or copy `theme.json`,
+Either upload **[`dist/kizmath-website-1.0.1.zip`](dist/kizmath-website-1.0.1.zip)**
+in **Admin → System → Themes → Upload theme**, activate it, and click
+**Import demo content** on its card — no terminal needed. Or copy `theme.json`,
 `tokens.json`, `views/` and `starter/` to `themes/kizmath/website/` inside your
 Magna install (the folder must match the manifest name).
 
-Then import the content:
+With a copied folder, import the content from the shell instead:
 
 ```bash
 php artisan magna:site:diff themes/kizmath/website/starter/magna-website.json   # preview
