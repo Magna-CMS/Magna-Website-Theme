@@ -18,7 +18,7 @@ starter/magna-website.json      the site kit: 14 pages, header/footer parts,
                                 source of truth for the site's content
 starter/build/kitcheck.py       static checks that prove the kit against the
                                 renderer's rules before it is committed
-dist/kizmath-website-1.0.10.zip  the ready-to-upload theme package
+dist/kizmath-website-1.0.11.zip  the ready-to-upload theme package
 docs/screenshots/               the pages below, rendered by a real install
 docs/strategy/                  the original content-strategy notes (historic;
                                 they predate the claims re-audit)
@@ -60,7 +60,7 @@ is hidden, so an icon appears as soon as its URL is filled in.
 
 ## Install
 
-Either upload **[`dist/kizmath-website-1.0.10.zip`](dist/kizmath-website-1.0.10.zip)**
+Either upload **[`dist/kizmath-website-1.0.11.zip`](dist/kizmath-website-1.0.11.zip)**
 in **Admin → System → Themes → Upload theme**, activate it, and click
 **Import demo content** on its card — no terminal needed. Or copy `theme.json`,
 `tokens.json`, `views/` and `starter/` to `themes/kizmath/website/` inside your

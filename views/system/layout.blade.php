@@ -163,7 +163,10 @@
         /* Buttons sit in a row and wrap; the bottom margin keeps a wrapped
            button from landing flush on the one above it. */
         .magna-block--button { display: inline-block; margin: 0 12px 12px 0; vertical-align: top; }
-        .magna-block--button + .magna-block--button { margin-top: 0; }
+        /* Every button in a row carries the same top margin as the first, so
+           top alignment keeps them level (a pair that opens a column has none). */
+        .magna-block--button + .magna-block--button { margin-top: 18px; }
+        .magna-block--button:first-child, .magna-block--button:first-child + .magna-block--button { margin-top: 0; }
         .magna-btn {
             position: relative; display: inline-flex; align-items: center; justify-content: center;
             gap: 10px; padding: 15px 30px; border-radius: 100px; font-weight: 600; font-size: 14px;
@@ -854,6 +857,8 @@
            of a table scrolling sideways with its last column out of sight. */
         @media (max-width: 560px) {
             main .magna-block--button, .magna-chrome--footer .magna-block--button { display: block; margin: 0 0 12px; }
+            main .magna-block + .magna-block--button { margin-top: 18px; }
+            main .magna-block--button + .magna-block--button, .magna-chrome--footer .magna-block--button + .magna-block--button { margin-top: 0; }
             main .magna-block--button .magna-btn, .magna-chrome--footer .magna-block--button .magna-btn { width: 100%; white-space: normal; text-align: center; }
             .magna-table { overflow: visible; border: none; background: transparent; box-shadow: none; border-radius: 0; }
             .magna-table__table, .magna-table__table tbody, .magna-table__table tr, .magna-table__table th, .magna-table__table td { display: block; width: 100%; }
