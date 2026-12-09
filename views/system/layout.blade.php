@@ -282,6 +282,20 @@
         .magna-features__icon { display: flex; align-items: center; justify-content: center; }
         .magna-features__icon svg { width: 26px; height: 26px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
         .magna-features__title { font-size: 16px; margin-bottom: 3px; }
+        /* Linked titles only: a trailing arrow drawn in the title's own colour,
+           so it holds the title's contrast on light and dark bands alike, and
+           an underline on hover or keyboard focus. Plain titles are untouched. */
+        .magna-features__title a { color: inherit; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1.5px; text-underline-offset: 4px; transition: text-decoration-color 0.25s var(--ease); }
+        .magna-features__title a::after {
+            content: ""; display: inline-block; width: 0.78em; height: 0.78em; margin-left: 0.32em; vertical-align: -0.06em;
+            background: currentColor; opacity: 0.7; transition: transform 0.25s var(--ease), opacity 0.25s var(--ease);
+            -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+        }
+        .magna-features__title a:hover, .magna-features__title a:focus-visible { text-decoration-color: currentColor; }
+        .magna-features__title a:hover::after, .magna-features__title a:focus-visible::after { opacity: 1; transform: translateX(3px); }
+        .magna-features__title a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+        @media (prefers-reduced-motion: reduce) { .magna-features__title a::after { transition: none; } .magna-features__title a:hover::after { transform: none; } }
         .magna-features__description { font-size: 13.5px; color: var(--text-muted); margin: 0; }
         .magna-features__tag {
             display: inline-block; margin-left: 8px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.07em;
