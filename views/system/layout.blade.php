@@ -19,7 +19,11 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    {{-- Loaded without blocking render: the stylesheet is fetched as a preload
+         and applied once it arrives; font-display swap keeps text visible meanwhile. --}}
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap"></noscript>
 
     @if($tokensCss !== '')
         <style>{!! $tokensCss !!}</style>
@@ -141,14 +145,14 @@
         .magna-block + .magna-block { margin-top: 18px; }
 
         /* ---- H6 heading = badge pill. ---- */
-        .magna-heading--left h6, .magna-heading--center h6, .magna-heading--right h6 { margin-bottom: 0; }
-        .magna-heading h6 {
+        .magna-heading--left .magna-eyebrow, .magna-heading--center .magna-eyebrow, .magna-heading--right .magna-eyebrow { margin-bottom: 0; }
+        .magna-heading .magna-eyebrow {
             display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px;
             background: var(--accent-light); color: var(--accent); border-radius: 100px;
             font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
             border: 1px solid rgba(99, 102, 241, 0.15);
         }
-        .magna-heading h6::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
+        .magna-heading .magna-eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
         .magna-heading--center { text-align: center; }
         .magna-heading--right { text-align: right; }
         @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 var(--accent-glow); } 50% { box-shadow: 0 0 0 6px transparent; } }
@@ -490,8 +494,8 @@
             -webkit-background-clip: text; background-clip: text;
         }
         .magna-section.hero .magna-prose > p { color: #c3c8de; font-size: 18px; max-width: 560px; }
-        .magna-section.hero .magna-heading h6 { background: rgba(255, 255, 255, 0.08); color: var(--accent-3); border-color: rgba(255, 255, 255, 0.14); }
-        .magna-section.hero .magna-heading h6::before { background: var(--accent-3); }
+        .magna-section.hero .magna-heading .magna-eyebrow { background: rgba(255, 255, 255, 0.08); color: var(--accent-3); border-color: rgba(255, 255, 255, 0.14); }
+        .magna-section.hero .magna-heading .magna-eyebrow::before { background: var(--accent-3); }
 
         /* Hero trust strip: bare checklist, muted, in a row. */
         .magna-section.hero .magna-features--horizontal-list .magna-features__track { display: flex; flex-wrap: wrap; gap: 18px; }
@@ -507,7 +511,7 @@
             background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cstyle%3E.r%7Bstroke-dasharray:28 56;stroke-dashoffset:84;animation:r 2s cubic-bezier(.25,1,.5,1) infinite%7D%40keyframes r%7B0%25%7Bstroke-dasharray:15 69;stroke-dashoffset:84%7D40%25%7Bstroke-dasharray:38 46%7D100%25%7Bstroke-dasharray:15 69;stroke-dashoffset:0%7D%7D%3C/style%3E%3ClinearGradient id='g' x1='0' y1='0' x2='34' y2='34' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3ClinearGradient id='n' x1='0' y1='0' x2='34' y2='34' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%2300f2fe'/%3E%3Cstop offset='.5' stop-color='%234facfe'/%3E%3Cstop offset='1' stop-color='%23f355da'/%3E%3C/linearGradient%3E%3Cpath d='M17 1 31 9v16l-14 8L3 25V9l14-8Z' stroke='url(%23g)' stroke-width='2.4' fill='rgba(99,102,241,.06)'/%3E%3Cpath class='r' d='M17 1 31 9v16l-14 8L3 25V9l14-8Z' stroke='url(%23n)' stroke-width='2.6' stroke-linecap='round' fill='none'/%3E%3Cpath d='M10 23V11.5l7 6 7-6V23' stroke='url(%23g)' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E") center / contain no-repeat;
             filter: drop-shadow(0 0 34px rgba(99, 102, 241, 0.45));
         }
-        .magna-section.hero .magna-container .magna-heading h6 { margin-bottom: 6px; }
+        .magna-section.hero .magna-container .magna-heading .magna-eyebrow { margin-bottom: 6px; }
         .magna-section.hero .magna-container .magna-heading h3 { font-size: 23px; color: #fff; font-weight: 600; margin-bottom: 22px; }
         .magna-section.hero .magna-container .magna-features__track { display: grid; gap: 12px; text-align: left; border-top: 1px solid rgba(255, 255, 255, 0.12); padding-top: 24px; }
         .magna-section.hero .magna-container .magna-features__item--bare .magna-features__title { font-size: 14px; color: #d6daec; font-weight: 500; }
@@ -533,10 +537,10 @@
 
         /* ---- TRUST MARQUEE (rides the hero's dark band). ---- */
         .magna-section.trust { background: var(--bg-dark); padding: 0 0 60px; overflow: hidden; }
-        .magna-section.trust .magna-heading--center h6 {
-            background: transparent; border: none; color: #676d8c; letter-spacing: 0.15em; padding: 0; margin-bottom: 26px;
+        .magna-section.trust .magna-heading--center .magna-eyebrow {
+            background: transparent; border: none; color: #9aa0b8; letter-spacing: 0.15em; padding: 0; margin-bottom: 26px;
         }
-        .magna-section.trust .magna-heading h6::before { display: none; }
+        .magna-section.trust .magna-heading .magna-eyebrow::before { display: none; }
         .magna-section.trust .magna-section__inner { max-width: none; padding: 0; }
         .magna-section.trust .magna-heading { max-width: var(--maxw); margin: 0 auto; padding: 0 32px; }
         .magna-section.trust .magna-block--features {
@@ -551,9 +555,9 @@
         .magna-section.trust .magna-features__item--bare { padding: 0; border: none; background: transparent; }
         .magna-section.trust .magna-features__item--bare .magna-features__icon { display: none; }
         .magna-section.trust .magna-features__item--bare .magna-features__title {
-            font-family: var(--serif); font-size: 26px; font-weight: 500; color: rgba(255, 255, 255, 0.26); transition: color 0.3s;
+            font-family: var(--serif); font-size: 26px; font-weight: 500; color: rgba(255, 255, 255, 0.58); transition: color 0.3s;
         }
-        .magna-section.trust .magna-features__item--bare:hover .magna-features__title { color: rgba(255, 255, 255, 0.6); }
+        .magna-section.trust .magna-features__item--bare:hover .magna-features__title { color: #fff; }
         @keyframes scrollX { to { transform: translateX(-50%); } }
 
         /* ---- PROBLEM (white, prose + list). ---- */
@@ -618,8 +622,8 @@
         .magna-section.cases .magna-heading h2, .magna-section.cases .magna-prose h2 { color: #fff; }
         .magna-section.cases .magna-prose h2 em { color: var(--accent-3); }
         .magna-section.cases .magna-prose > p { color: #c3c8de; }
-        .magna-section.cases .magna-heading h6 { background: rgba(255, 255, 255, 0.08); color: var(--accent-3); border-color: rgba(255, 255, 255, 0.14); }
-        .magna-section.cases .magna-heading h6::before { background: var(--accent-3); }
+        .magna-section.cases .magna-heading .magna-eyebrow { background: rgba(255, 255, 255, 0.08); color: var(--accent-3); border-color: rgba(255, 255, 255, 0.14); }
+        .magna-section.cases .magna-heading .magna-eyebrow::before { background: var(--accent-3); }
         .magna-section.cases .magna-features--icon-grid .magna-features__track { grid-template-columns: repeat(4, 1fr); gap: 16px; }
         .magna-section.cases .magna-features--icon-grid .magna-features__item {
             border: 1px solid var(--border-dark); background: rgba(255, 255, 255, 0.04); border-radius: var(--rad);
@@ -669,8 +673,8 @@
         .magna-section.builder .magna-heading h2, .magna-section.builder .magna-prose h2 { color: #fff; }
         .magna-section.builder .magna-prose h2 em { color: #a5b4fc; }
         .magna-section.builder .magna-prose > p { color: #c3c8de; }
-        .magna-section.builder .magna-heading h6 { background: rgba(255, 255, 255, 0.08); color: var(--accent-3); border-color: rgba(255, 255, 255, 0.14); }
-        .magna-section.builder .magna-heading h6::before { background: var(--accent-3); }
+        .magna-section.builder .magna-heading .magna-eyebrow { background: rgba(255, 255, 255, 0.08); color: var(--accent-3); border-color: rgba(255, 255, 255, 0.14); }
+        .magna-section.builder .magna-heading .magna-eyebrow::before { background: var(--accent-3); }
         .magna-section.builder .magna-features--horizontal-list .magna-features__item--bare .magna-features__title { color: #e8eaf6; }
         .magna-section.builder .magna-features--horizontal-list .magna-features__item--bare .magna-features__icon { color: var(--accent-3); }
         .magna-section.builder-grid .magna-columns { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 64px; align-items: center; }
@@ -733,8 +737,8 @@
         .magna-section.aud-grid .magna-container > .magna-container { flex: 1 1 420px; }
         .magna-section.audiences .magna-container .magna-container { transition: all 0.45s var(--ease); }
         .magna-section.audiences .magna-container .magna-container:hover { transform: translateY(-8px); border-color: rgba(99, 102, 241, 0.4) !important; box-shadow: var(--shadow-lg); }
-        .magna-section.audiences .magna-container .magna-heading h6 { background: transparent; border: none; padding: 0; color: var(--accent); letter-spacing: 0.1em; }
-        .magna-section.audiences .magna-container .magna-heading h6::before { display: none; }
+        .magna-section.audiences .magna-container .magna-heading .magna-eyebrow { background: transparent; border: none; padding: 0; color: var(--accent); letter-spacing: 0.1em; }
+        .magna-section.audiences .magna-container .magna-heading .magna-eyebrow::before { display: none; }
         .magna-section.audiences .magna-container .magna-heading h3 { font-size: 24px; margin-bottom: 14px; }
         .magna-section.audiences .magna-container .magna-prose > p { font-size: 15px; }
         .magna-section.audiences .magna-container .magna-block--features { border-top: 1px solid var(--border); padding-top: 22px; }
@@ -763,8 +767,8 @@
         }
         .magna-section.cta .magna-prose h2 em { color: var(--accent-3); }
         .magna-section.cta .magna-prose > p { color: #c3c8de; font-size: 18px; margin: 0 auto 28px; }
-        .magna-section.cta .magna-heading h6 { background: rgba(255, 255, 255, 0.08); color: var(--accent-3); border-color: rgba(255, 255, 255, 0.14); }
-        .magna-section.cta .magna-heading h6::before { background: var(--accent-3); }
+        .magna-section.cta .magna-heading .magna-eyebrow { background: rgba(255, 255, 255, 0.08); color: var(--accent-3); border-color: rgba(255, 255, 255, 0.14); }
+        .magna-section.cta .magna-heading .magna-eyebrow::before { background: var(--accent-3); }
         .magna-section.cta .magna-block--button { margin: 6px; }
         .magna-section.cta .magna-block--button + .magna-block--button { margin-top: 6px; }
         .magna-section.cta .magna-btn--ghost.magna-btn--sm { background: transparent; border-color: transparent; color: #9aa0b8; box-shadow: none; }
@@ -784,8 +788,8 @@
         .magna-chrome--footer .magna-prose > p { color: var(--text-light); font-size: 14px; max-width: 300px; }
         .magna-chrome--footer .magna-prose a { color: var(--text-light); border: 1px solid var(--border-dark); border-radius: 100px; padding: 8px 18px; display: inline-block; margin-top: 6px; font-weight: 600; transition: all 0.3s var(--ease); }
         .magna-chrome--footer .magna-prose a:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
-        .magna-chrome--footer .magna-heading h6 { background: transparent; border: none; padding: 0; color: #fff; font-size: 14px; letter-spacing: 0.02em; text-transform: none; margin-bottom: 10px; }
-        .magna-chrome--footer .magna-heading h6::before { display: none; }
+        .magna-chrome--footer .magna-heading .magna-eyebrow { background: transparent; border: none; padding: 0; color: #fff; font-size: 14px; letter-spacing: 0.02em; text-transform: none; margin-bottom: 10px; }
+        .magna-chrome--footer .magna-heading .magna-eyebrow::before { display: none; }
         .magna-chrome--footer .magna-nav__list { list-style: none; display: grid; gap: 13px; }
         .magna-chrome--footer .magna-nav__item a { color: var(--text-light); transition: color 0.2s, padding-left 0.2s; font-size: 14px; }
         .magna-chrome--footer .magna-nav__item a:hover { color: var(--accent-3); padding-left: 5px; }
@@ -828,7 +832,7 @@
 
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
-            .magna-section.trust .magna-features__track, .magna-heading h6::before { animation: none !important; }
+            .magna-section.trust .magna-features__track, .magna-heading .magna-eyebrow::before { animation: none !important; }
             .logo-run { animation: none !important; stroke: none; }
             .magna-section.hero .magna-container::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3ClinearGradient id='g' x1='0' y1='0' x2='34' y2='34' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3Cpath d='M17 1 31 9v16l-14 8L3 25V9l14-8Z' stroke='url(%23g)' stroke-width='2.4' fill='rgba(99,102,241,.06)'/%3E%3Cpath d='M10 23V11.5l7 6 7-6V23' stroke='url(%23g)' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E") center / contain no-repeat; }
             .scroll-hint .mouse::before { animation: none !important; }
