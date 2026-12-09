@@ -874,8 +874,11 @@
             .scroll-hint .mouse::before { animation: none !important; }
             .bm-blk.drag { animation: none !important; }
             .magna-section.trust .magna-block--features { -webkit-mask-image: none; mask-image: none; }
-            .magna-section.trust .magna-features__track { width: auto; flex-wrap: wrap; justify-content: center; white-space: normal; gap: 18px 40px; padding: 0 24px; transform: none !important; }
+            /* Still: the strip becomes a set of quiet chips, each item once. */
+            .magna-section.trust .magna-features__track { width: auto; max-width: 760px; margin: 0 auto; flex-wrap: wrap; justify-content: center; white-space: normal; gap: 10px; padding: 0 24px; transform: none !important; }
             .magna-section.trust .magna-features__item.is-repeat { display: none; }
+            .magna-section.trust .magna-features__item--bare { padding: 8px 16px; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 100px; background: rgba(255, 255, 255, 0.04); }
+            .magna-section.trust .magna-features__item--bare .magna-features__title { font-family: var(--sans); font-size: 14px; font-weight: 500; color: #c3c8de; }
             .mobile-menu { transition: none !important; }
             html.reveal main .magna-section { opacity: 1 !important; transform: none !important; transition: none !important; }
         }
