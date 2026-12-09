@@ -160,7 +160,9 @@
         /* ============================================================
            BUTTONS — core block classes.
            ============================================================ */
-        .magna-block--button { display: inline-block; margin-right: 12px; }
+        /* Buttons sit in a row and wrap; the bottom margin keeps a wrapped
+           button from landing flush on the one above it. */
+        .magna-block--button { display: inline-block; margin: 0 12px 12px 0; vertical-align: top; }
         .magna-block--button + .magna-block--button { margin-top: 0; }
         .magna-btn {
             position: relative; display: inline-flex; align-items: center; justify-content: center;
@@ -832,6 +834,24 @@
         html.reveal main .magna-section.in { opacity: 1; transform: none; }
         html.reveal main .magna-section.hero, html.reveal main .magna-section.trust { opacity: 1; transform: none; }
 
+        /* Phones: a row of buttons becomes a full-width stack with even gaps,
+           and a table becomes one card per row, each cell labelled with its
+           column (labels are copied from the header by the script), instead
+           of a table scrolling sideways with its last column out of sight. */
+        @media (max-width: 560px) {
+            main .magna-block--button, .magna-chrome--footer .magna-block--button { display: block; margin: 0 0 12px; }
+            main .magna-block--button .magna-btn, .magna-chrome--footer .magna-block--button .magna-btn { width: 100%; white-space: normal; text-align: center; }
+            .magna-table { overflow: visible; border: none; background: transparent; box-shadow: none; border-radius: 0; }
+            .magna-table__table, .magna-table__table tbody, .magna-table__table tr, .magna-table__table th, .magna-table__table td { display: block; width: 100%; }
+            .magna-table__table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+            .magna-table__table tbody tr { border: 1px solid var(--border); border-radius: var(--rad-lg); background: var(--bg-white); box-shadow: var(--shadow-sm); margin-bottom: 14px; overflow: hidden; }
+            .magna-table__table th, .magna-table__table td { padding: 12px 18px; border-bottom: 1px solid var(--border); }
+            .magna-table__table tbody tr > :first-child { background: var(--bg-soft); }
+            .magna-table__table tbody tr > :last-child { border-bottom: none; }
+            .magna-table__table td[data-label]::before { content: attr(data-label); display: block; margin-bottom: 4px; font-family: var(--serif); font-size: 11.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
+            .magna-table__table tbody tr > [data-label]:first-child::before { display: none; }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             .magna-section.trust .magna-features__track, .magna-heading .magna-eyebrow::before { animation: none !important; }
@@ -1083,6 +1103,21 @@
                         draw(svg);
                         card.insertBefore(svg, card.firstChild);
                         card.classList.add('has-mark');
+                    });
+                });
+
+                /* Give every table cell its column's name, for the stacked
+                   phone layout. */
+                part(function () {
+                    each(document.querySelectorAll('main .magna-table__table'), function (table) {
+                        var heads = table.querySelectorAll('thead th');
+                        if (!heads.length) { return; }
+                        each(table.querySelectorAll('tbody tr'), function (row) {
+                            each(row.children, function (cell, i) {
+                                var head = heads[i];
+                                if (head && !cell.hasAttribute('data-label')) { cell.setAttribute('data-label', head.textContent.replace(/\s+/g, ' ').trim()); }
+                            });
+                        });
                     });
                 });
 
