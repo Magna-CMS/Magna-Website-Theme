@@ -18,7 +18,7 @@ starter/magna-website.json      the site kit: 14 pages, header/footer parts,
                                 source of truth for the site's content
 starter/build/kitcheck.py       static checks that prove the kit against the
                                 renderer's rules before it is committed
-dist/kizmath-website-1.0.6.zip  the ready-to-upload theme package
+dist/kizmath-website-1.0.7.zip  the ready-to-upload theme package
 docs/screenshots/               the pages below, rendered by a real install
 docs/strategy/                  the original content-strategy notes (historic;
                                 they predate the claims re-audit)
@@ -56,9 +56,11 @@ The footer's social icons come from the `footer_social` menu: the icon follows
 the link's address (GitHub, Facebook, LinkedIn), and a row with no address yet
 is hidden, so an icon appears as soon as its URL is filled in.
 
+`assets/` holds the mark for uploads the theme cannot serve itself: `magna-mark.svg` and `favicon-512.png` (512×512, transparent), for the SEO plugin's Site icon. They are not part of the theme zip.
+
 ## Install
 
-Either upload **[`dist/kizmath-website-1.0.6.zip`](dist/kizmath-website-1.0.6.zip)**
+Either upload **[`dist/kizmath-website-1.0.7.zip`](dist/kizmath-website-1.0.7.zip)**
 in **Admin → System → Themes → Upload theme**, activate it, and click
 **Import demo content** on its card — no terminal needed. Or copy `theme.json`,
 `tokens.json`, `views/` and `starter/` to `themes/kizmath/website/` inside your

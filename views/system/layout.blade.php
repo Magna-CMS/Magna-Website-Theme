@@ -424,7 +424,7 @@
                         radial-gradient(380px circle at 0% 100%, rgba(79, 172, 254, 0.10), transparent 50%);
         }
         .mobile-menu.open { visibility: visible; clip-path: inset(0 0 0 0); transition: clip-path 0.45s var(--ease), visibility 0s; }
-        .mm-top { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; padding-bottom: 8px; }
+        .mm-top { position: relative; z-index: 1; display: flex; align-items: center; justify-content: flex-end; padding-bottom: 8px; }
         .mm-top .logo { display: inline-flex; align-items: center; gap: 11px; font-family: var(--serif); font-size: 24px; font-weight: 700; color: #fff; letter-spacing: -0.04em; }
         .mm-top .logo .logo-mark { width: 34px; height: 34px; }
         .mm-top .logo .cms { font-weight: 500; color: var(--accent-3); font-size: 15px; margin-left: 2px; letter-spacing: 0.08em; text-transform: uppercase; align-self: center; margin-top: 4px; }
@@ -511,6 +511,8 @@
             background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cstyle%3E.r%7Bstroke-dasharray:28 56;stroke-dashoffset:84;animation:r 2s cubic-bezier(.25,1,.5,1) infinite%7D%40keyframes r%7B0%25%7Bstroke-dasharray:15 69;stroke-dashoffset:84%7D40%25%7Bstroke-dasharray:38 46%7D100%25%7Bstroke-dasharray:15 69;stroke-dashoffset:0%7D%7D%3C/style%3E%3ClinearGradient id='g' x1='0' y1='0' x2='34' y2='34' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3ClinearGradient id='n' x1='0' y1='0' x2='34' y2='34' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%2300f2fe'/%3E%3Cstop offset='.5' stop-color='%234facfe'/%3E%3Cstop offset='1' stop-color='%23f355da'/%3E%3C/linearGradient%3E%3Cpath d='M17 1 31 9v16l-14 8L3 25V9l14-8Z' stroke='url(%23g)' stroke-width='2.4' fill='rgba(99,102,241,.06)'/%3E%3Cpath class='r' d='M17 1 31 9v16l-14 8L3 25V9l14-8Z' stroke='url(%23n)' stroke-width='2.6' stroke-linecap='round' fill='none'/%3E%3Cpath d='M10 23V11.5l7 6 7-6V23' stroke='url(%23g)' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E") center / contain no-repeat;
             filter: drop-shadow(0 0 34px rgba(99, 102, 241, 0.45));
         }
+        .magna-section.hero .magna-container.has-mark::before { display: none; }
+        .magna-section.hero .magna-container .hero-mark { display: block; width: 116px; height: 116px; margin: 6px auto 22px; filter: drop-shadow(0 0 34px rgba(99, 102, 241, 0.45)); }
         .magna-section.hero .magna-container .magna-heading .magna-eyebrow { margin-bottom: 6px; }
         .magna-section.hero .magna-container .magna-heading h3 { font-size: 23px; color: #fff; font-weight: 600; margin-bottom: 22px; }
         .magna-section.hero .magna-container .magna-features__track { display: grid; gap: 12px; text-align: left; border-top: 1px solid rgba(255, 255, 255, 0.12); padding-top: 24px; }
@@ -549,9 +551,9 @@
             mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
         }
         .magna-section.trust .magna-features__track {
-            display: flex; gap: 64px; padding-right: 64px; animation: scrollX 30s linear infinite; white-space: nowrap; width: max-content;
+            display: flex; gap: 64px; padding-right: 64px; animation: scrollX 30s linear infinite; white-space: nowrap; width: max-content; will-change: transform; -webkit-backface-visibility: hidden; backface-visibility: hidden;
         }
-        .magna-section.trust .magna-block--features:hover .magna-features__track { animation-play-state: paused; }
+        @media (hover: hover) { .magna-section.trust .magna-block--features:hover .magna-features__track { animation-play-state: paused; } }
         .magna-section.trust .magna-features__item--bare { padding: 0; border: none; background: transparent; }
         .magna-section.trust .magna-features__item--bare .magna-features__icon { display: none; }
         .magna-section.trust .magna-features__item--bare .magna-features__title {
@@ -823,12 +825,12 @@
         .footer-fallback { background: var(--bg-darker); color: var(--text-light); padding: 48px 32px; text-align: center; font-size: 14px; }
 
         /* ============================================================
-           REVEAL — bands arrive. Gated behind html.js so nothing hides
-           when scripts are off or stripped.
+           REVEAL — bands arrive. Gated behind html.reveal (set by the script once its
+           observer runs), so nothing hides when scripts are off, stripped or fail.
            ============================================================ */
-        html.js main .magna-section { opacity: 0; transform: translateY(40px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
-        html.js main .magna-section.in { opacity: 1; transform: none; }
-        html.js main .magna-section.hero, html.js main .magna-section.trust { opacity: 1; transform: none; }
+        html.reveal main .magna-section { opacity: 0; transform: translateY(40px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+        html.reveal main .magna-section.in { opacity: 1; transform: none; }
+        html.reveal main .magna-section.hero, html.reveal main .magna-section.trust { opacity: 1; transform: none; }
 
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
@@ -837,8 +839,11 @@
             .magna-section.hero .magna-container::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3ClinearGradient id='g' x1='0' y1='0' x2='34' y2='34' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3Cpath d='M17 1 31 9v16l-14 8L3 25V9l14-8Z' stroke='url(%23g)' stroke-width='2.4' fill='rgba(99,102,241,.06)'/%3E%3Cpath d='M10 23V11.5l7 6 7-6V23' stroke='url(%23g)' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E") center / contain no-repeat; }
             .scroll-hint .mouse::before { animation: none !important; }
             .bm-blk.drag { animation: none !important; }
+            .magna-section.trust .magna-block--features { -webkit-mask-image: none; mask-image: none; }
+            .magna-section.trust .magna-features__track { width: auto; flex-wrap: wrap; justify-content: center; white-space: normal; gap: 18px 40px; padding: 0 24px; transform: none !important; }
+            .magna-section.trust .magna-features__item.is-repeat { display: none; }
             .mobile-menu { transition: none !important; }
-            html.js main .magna-section { opacity: 1 !important; transform: none !important; transition: none !important; }
+            html.reveal main .magna-section { opacity: 1 !important; transform: none !important; transition: none !important; }
         }
 
         /* ============================================================
@@ -991,10 +996,6 @@
 @unless($builderMode ?? false)
     <div class="mobile-menu" data-menu aria-hidden="true">
         <div class="mm-top">
-            <a href="{{ $home }}" class="logo">
-                <svg class="logo-mark" aria-hidden="true" focusable="false"><use href="#magna-mark"/></svg>
-                <span>{{ strtolower($brandName) }}@if($brandSuffix !== '')<span class="cms">{{ $brandSuffix }}</span>@endif</span>
-            </a>
             <button class="mm-close" type="button" aria-label="Close menu" data-menu-close>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-close"/></svg>
             </button>
@@ -1040,200 +1041,272 @@
             var root = document.documentElement;
             root.classList.add('js');
 
-            var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var reduced = false;
+            try { reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+
+            /* Each enhancement runs on its own: an error in one (an engine
+               missing an API, a part the kit no longer has) cannot stop the
+               others. */
+            function part(fn) {
+                try { fn(); } catch (e) { if (window.console && console.error) { console.error(e); } }
+            }
+            function each(list, fn) { Array.prototype.forEach.call(list, fn); }
 
             function ready(fn) {
                 if (document.readyState !== 'loading') { fn(); } else { document.addEventListener('DOMContentLoaded', fn); }
             }
 
             ready(function () {
-                // The scroll hint lives in the layout, so every full-height hero gets it
-                // without the kit having to carry markup for it.
-                var hero = document.querySelector('main .magna-section.hero:not(.short)');
-                if (hero && hero.nextElementSibling && !hero.querySelector('.scroll-hint')) {
-                    var hint = document.createElement('a');
-                    hint.className = 'scroll-hint';
-                    hint.href = '#';
-                    hint.setAttribute('aria-label', 'Scroll to the next section');
-                    hint.innerHTML = '<span class="mouse" aria-hidden="true"></span><span>Scroll</span>';
-                    hint.addEventListener('click', function (e) {
-                        e.preventDefault();
-                        hero.nextElementSibling.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
-                    });
-                    hero.appendChild(hint);
-                }
-
-                /* The builder band's picture: a three-pane editor drawn in markup,
-                   so it stays sharp, follows the tokens and needs no image file. */
-                document.querySelectorAll('main .magna-section.builder-grid > .magna-section__inner > .magna-columns').forEach(function (cols) {
-                    if (cols.querySelector('.bmock')) { return; }
-                    var mock = document.createElement('div');
-                    mock.className = 'bmock';
-                    mock.setAttribute('aria-hidden', 'true');
-                    mock.innerHTML =
-                        '<div class="bm-bar"><span class="bm-dots"><i></i><i></i><i></i></span>' +
-                        '<span class="bm-url">Pages \u203a Home \u203a Builder</span><span class="bm-pub">Publish</span></div>' +
-                        '<div class="bm-body">' +
-                          '<div class="bm-pane"><div class="bm-h">Blocks</div>' +
-                            '<div class="bm-blk"><b></b>Heading</div><div class="bm-blk"><b></b>Text</div>' +
-                            '<div class="bm-blk drag"><b></b>Features</div><div class="bm-blk"><b></b>Button</div>' +
-                            '<div class="bm-blk"><b></b>FAQ</div><div class="bm-blk"><b></b>Code</div></div>' +
-                          '<div class="bm-canvas">' +
-                            '<div class="bm-sec sel"><span class="bm-chip">section \u00b7 hero</span>' +
-                              '<div class="bm-hero-t"></div><div class="bm-hero-t s"></div>' +
-                              '<div class="bm-line w2"></div><div class="bm-line w3"></div>' +
-                              '<div class="bm-btns"><i></i><i></i></div></div>' +
-                            '<div class="bm-sec"><div class="bm-cols">' +
-                              '<div class="bm-card"><b></b><div class="bm-line"></div><div class="bm-line w3"></div></div>' +
-                              '<div class="bm-card"><b></b><div class="bm-line"></div><div class="bm-line w3"></div></div>' +
-                              '<div class="bm-card"><b></b><div class="bm-line"></div><div class="bm-line w3"></div></div>' +
-                            '</div></div>' +
-                            '<div class="bm-sec"><div class="bm-line w2"></div><div class="bm-line w3"></div></div>' +
-                          '</div>' +
-                          '<div class="bm-pane"><div class="bm-h">Section</div>' +
-                            '<div class="bm-field"><span>CSS class</span><div class="bm-input">hero</div></div>' +
-                            '<div class="bm-field"><span>Columns</span><div class="bm-seg"><i></i><i class="on"></i><i></i></div></div>' +
-                            '<div class="bm-field"><span>Accent</span><div class="bm-sw"><i></i><i></i><i></i><i></i></div></div>' +
-                            '<div class="bm-field"><span>Anchor</span><div class="bm-input">#get-started</div></div></div>' +
-                        '</div>';
-                    cols.insertBefore(mock, cols.firstChild);
-                });
-
-                /* Social rows with no address yet are hidden by CSS; take them out
-                   of the document too, so nothing can reach a dead link. */
-                document.querySelectorAll('.magna-chrome--footer .footer-main .magna-column:first-child .magna-nav__item > a').forEach(function (a) {
-                    var href = (a.getAttribute('href') || '').trim();
-                    if (href === '' || href === '#') { a.parentElement.remove(); }
-                });
-
-                var header = document.querySelector('[data-header]');
-                var progress = document.querySelector('[data-progress]');
-                var toTop = document.querySelector('[data-to-top]');
-                var ticking = false;
-
-                function frame() {
-                    var y = window.pageYOffset || root.scrollTop;
-                    if (header) { header.classList.toggle('scrolled', y > 40); }
-                    if (toTop) { toTop.classList.toggle('show', y > 600); }
-                    if (progress) {
-                        var max = root.scrollHeight - window.innerHeight;
-                        progress.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
-                    }
-                    ticking = false;
-                }
-                window.addEventListener('scroll', function () {
-                    if (!ticking) { ticking = true; window.requestAnimationFrame(frame); }
-                }, { passive: true });
-                frame();
-
-                if (toTop) {
-                    toTop.addEventListener('click', function () {
-                        window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
-                    });
-                }
-
-                /* The drawer fills from the header part's hidden `drawer-menu`
-                   section when there is one, and from the visible header nav
-                   when there is not. A one-level group becomes <details>, the
-                   same native accordion the FAQ uses. */
-                var burger = document.querySelector('[data-burger]');
-                var menu = document.querySelector('[data-menu]');
-                var links = document.querySelector('[data-menu-links]');
-                if (burger && menu) {
-                    if (links && !links.children.length) {
-                        var source = document.querySelector('[data-header] .drawer-menu nav')
-                            || document.querySelector('[data-header] nav');
-                        if (source) {
-                            var top = source.querySelector('ul');
-                            var rows = top ? top.children : [];
-                            Array.prototype.forEach.call(rows, function (row) {
-                                var a = row.querySelector('a');
-                                if (!a) { return; }
-                                var nested = row.querySelector('ul');
-
-                                if (!nested) {
-                                    var copy = document.createElement('a');
-                                    copy.href = a.getAttribute('href') || '/';
-                                    copy.textContent = a.textContent.trim();
-                                    links.appendChild(copy);
-                                    return;
-                                }
-
-                                var group = document.createElement('details');
-                                group.className = 'mm-group';
-                                var head = document.createElement('summary');
-                                head.textContent = a.textContent.trim();
-                                group.appendChild(head);
-
-                                nested.querySelectorAll('a').forEach(function (child) {
-                                    var link = document.createElement('a');
-                                    link.href = child.getAttribute('href') || '/';
-                                    link.textContent = child.textContent.trim();
-                                    group.appendChild(link);
-                                });
-
-                                links.appendChild(group);
-                            });
-                        }
-                    }
-                    var setMenu = function (open, moveFocus) {
-                        burger.classList.toggle('open', open);
-                        menu.classList.toggle('open', open);
-                        burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-                        menu.setAttribute('aria-hidden', open ? 'false' : 'true');
-                        document.body.style.overflow = open ? 'hidden' : '';
-                        if (!moveFocus) { return; }
-                        if (open) {
-                            var first = menu.querySelector('a, button');
-                            if (first) { first.focus(); }
-                        } else { burger.focus(); }
-                    };
-                    burger.addEventListener('click', function () { setMenu(!menu.classList.contains('open'), true); });
-                    var close = menu.querySelector('[data-menu-close]');
-                    if (close) { close.addEventListener('click', function () { setMenu(false, true); }); }
-                    menu.querySelectorAll('a').forEach(function (a) {
-                        a.addEventListener('click', function () { setMenu(false, false); });
-                    });
-                    document.addEventListener('keydown', function (e) {
-                        if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false, true); }
-                    });
-                }
-
-                /* Mark the current page in whatever navigation is on screen. */
-                var here = window.location.pathname.replace(/\/$/, '');
-                document.querySelectorAll('[data-header] a, .mm-links a, .magna-chrome--footer a').forEach(function (a) {
-                    var href = (a.getAttribute('href') || '').replace(/\/$/, '');
-                    if (href && href === here) { a.setAttribute('aria-current', 'page'); }
-                });
-
-                /* Hover prefetch for in-site links. */
-                var prefetched = {};
-                var prefetch = function (href) {
-                    if (!href || prefetched[href]) { return; }
-                    prefetched[href] = true;
-                    var l = document.createElement('link');
-                    l.rel = 'prefetch'; l.href = href; l.as = 'document';
-                    document.head.appendChild(l);
-                };
-                document.querySelectorAll('a[href^="/"]').forEach(function (a) {
-                    var on = function () { prefetch(a.getAttribute('href')); };
-                    a.addEventListener('mouseenter', on, { once: true });
-                    a.addEventListener('touchstart', on, { once: true, passive: true });
-                });
-
-                /* Bands arrive rather than snapping in. The hidden state is
-                   gated behind html.js, so with JS off every band is visible. */
-                var bands = document.querySelectorAll('main .magna-section');
-                if (reduced || !('IntersectionObserver' in window)) {
-                    bands.forEach(function (b) { b.classList.add('in'); });
-                } else {
-                    var io = new IntersectionObserver(function (entries) {
-                        entries.forEach(function (entry) {
-                            if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+                /* Animated marks are drawn inline, not through <use> or a CSS
+                   image: WebKit does not reliably run CSS animations inside a
+                   <use> shadow tree or an SVG used as a background image. */
+                part(function () {
+                    var symbol = document.getElementById('magna-mark');
+                    if (!symbol) { return; }
+                    var NS = 'http://www.w3.org/2000/svg';
+                    var draw = function (svg) {
+                        while (svg.firstChild) { svg.removeChild(svg.firstChild); }
+                        svg.setAttribute('viewBox', '0 0 34 34');
+                        each(symbol.childNodes, function (n) {
+                            if (n.nodeType === 1) { svg.appendChild(n.cloneNode(true)); }
                         });
-                    }, { threshold: 0.08 });
-                    bands.forEach(function (b) { io.observe(b); });
-                }
+                    };
+                    each(document.querySelectorAll('svg.logo-mark'), function (svg) {
+                        if (svg.querySelector('use')) { draw(svg); }
+                    });
+                    each(document.querySelectorAll('main .magna-section.hero .magna-container'), function (card) {
+                        if (card.querySelector('.hero-mark')) { return; }
+                        var svg = document.createElementNS(NS, 'svg');
+                        svg.setAttribute('class', 'hero-mark');
+                        svg.setAttribute('aria-hidden', 'true');
+                        svg.setAttribute('focusable', 'false');
+                        draw(svg);
+                        card.insertBefore(svg, card.firstChild);
+                        card.classList.add('has-mark');
+                    });
+                });
+
+                /* The marquee repeats its items so the loop is seamless; mark
+                   the repeats, so a still (reduced-motion) strip shows each once. */
+                part(function () {
+                    each(document.querySelectorAll('main .magna-section.trust .magna-features__track'), function (track) {
+                        var seen = {};
+                        each(track.children, function (item) {
+                            var key = item.textContent.replace(/\s+/g, ' ').trim();
+                            if (seen[key]) { item.classList.add('is-repeat'); item.setAttribute('aria-hidden', 'true'); }
+                            seen[key] = true;
+                        });
+                    });
+                });
+
+                part(function () {
+                    // The scroll hint lives in the layout, so every full-height hero gets it
+                    // without the kit having to carry markup for it.
+                    var hero = document.querySelector('main .magna-section.hero:not(.short)');
+                    if (hero && hero.nextElementSibling && !hero.querySelector('.scroll-hint')) {
+                        var hint = document.createElement('a');
+                        hint.className = 'scroll-hint';
+                        hint.href = '#';
+                        hint.setAttribute('aria-label', 'Scroll to the next section');
+                        hint.innerHTML = '<span class="mouse" aria-hidden="true"></span><span>Scroll</span>';
+                        hint.addEventListener('click', function (e) {
+                            e.preventDefault();
+                            hero.nextElementSibling.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+                        });
+                        hero.appendChild(hint);
+                    }
+                });
+
+                part(function () {
+                    /* The builder band's picture: a three-pane editor drawn in markup,
+                       so it stays sharp, follows the tokens and needs no image file. */
+                    each(document.querySelectorAll('main .magna-section.builder-grid > .magna-section__inner > .magna-columns'), function (cols) {
+                        if (cols.querySelector('.bmock')) { return; }
+                        var mock = document.createElement('div');
+                        mock.className = 'bmock';
+                        mock.setAttribute('aria-hidden', 'true');
+                        mock.innerHTML =
+                            '<div class="bm-bar"><span class="bm-dots"><i></i><i></i><i></i></span>' +
+                            '<span class="bm-url">Pages \u203a Home \u203a Builder</span><span class="bm-pub">Publish</span></div>' +
+                            '<div class="bm-body">' +
+                              '<div class="bm-pane"><div class="bm-h">Blocks</div>' +
+                                '<div class="bm-blk"><b></b>Heading</div><div class="bm-blk"><b></b>Text</div>' +
+                                '<div class="bm-blk drag"><b></b>Features</div><div class="bm-blk"><b></b>Button</div>' +
+                                '<div class="bm-blk"><b></b>FAQ</div><div class="bm-blk"><b></b>Code</div></div>' +
+                              '<div class="bm-canvas">' +
+                                '<div class="bm-sec sel"><span class="bm-chip">section \u00b7 hero</span>' +
+                                  '<div class="bm-hero-t"></div><div class="bm-hero-t s"></div>' +
+                                  '<div class="bm-line w2"></div><div class="bm-line w3"></div>' +
+                                  '<div class="bm-btns"><i></i><i></i></div></div>' +
+                                '<div class="bm-sec"><div class="bm-cols">' +
+                                  '<div class="bm-card"><b></b><div class="bm-line"></div><div class="bm-line w3"></div></div>' +
+                                  '<div class="bm-card"><b></b><div class="bm-line"></div><div class="bm-line w3"></div></div>' +
+                                  '<div class="bm-card"><b></b><div class="bm-line"></div><div class="bm-line w3"></div></div>' +
+                                '</div></div>' +
+                                '<div class="bm-sec"><div class="bm-line w2"></div><div class="bm-line w3"></div></div>' +
+                              '</div>' +
+                              '<div class="bm-pane"><div class="bm-h">Section</div>' +
+                                '<div class="bm-field"><span>CSS class</span><div class="bm-input">hero</div></div>' +
+                                '<div class="bm-field"><span>Columns</span><div class="bm-seg"><i></i><i class="on"></i><i></i></div></div>' +
+                                '<div class="bm-field"><span>Accent</span><div class="bm-sw"><i></i><i></i><i></i><i></i></div></div>' +
+                                '<div class="bm-field"><span>Anchor</span><div class="bm-input">#get-started</div></div></div>' +
+                            '</div>';
+                        cols.insertBefore(mock, cols.firstChild);
+                    });
+                });
+
+                part(function () {
+                    /* Social rows with no address yet are hidden by CSS; take them out
+                       of the document too, so nothing can reach a dead link. */
+                    each(document.querySelectorAll('.magna-chrome--footer .footer-main .magna-column:first-child .magna-nav__item > a'), function (a) {
+                        var href = (a.getAttribute('href') || '').trim();
+                        if (href === '' || href === '#') { a.parentElement.remove(); }
+                    });
+                });
+
+                part(function () {
+                    var header = document.querySelector('[data-header]');
+                    var progress = document.querySelector('[data-progress]');
+                    var toTop = document.querySelector('[data-to-top]');
+                    var ticking = false;
+
+                    function frame() {
+                        var y = window.pageYOffset || root.scrollTop;
+                        if (header) { header.classList.toggle('scrolled', y > 40); }
+                        if (toTop) { toTop.classList.toggle('show', y > 600); }
+                        if (progress) {
+                            var max = root.scrollHeight - window.innerHeight;
+                            progress.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
+                        }
+                        ticking = false;
+                    }
+                    window.addEventListener('scroll', function () {
+                        if (!ticking) { ticking = true; window.requestAnimationFrame(frame); }
+                    }, { passive: true });
+                    frame();
+
+                    if (toTop) {
+                        toTop.addEventListener('click', function () {
+                            window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+                        });
+                    }
+                });
+
+                part(function () {
+                    /* The drawer fills from the header part's hidden `drawer-menu`
+                       section when there is one, and from the visible header nav
+                       when there is not. A one-level group becomes <details>, the
+                       same native accordion the FAQ uses. */
+                    var burger = document.querySelector('[data-burger]');
+                    var menu = document.querySelector('[data-menu]');
+                    var links = document.querySelector('[data-menu-links]');
+                    if (burger && menu) {
+                        if (links && !links.children.length) {
+                            var source = document.querySelector('[data-header] .drawer-menu nav')
+                                || document.querySelector('[data-header] nav');
+                            if (source) {
+                                var top = source.querySelector('ul');
+                                var rows = top ? top.children : [];
+                                Array.prototype.forEach.call(rows, function (row) {
+                                    var a = row.querySelector('a');
+                                    if (!a) { return; }
+                                    var nested = row.querySelector('ul');
+
+                                    if (!nested) {
+                                        var copy = document.createElement('a');
+                                        copy.href = a.getAttribute('href') || '/';
+                                        copy.textContent = a.textContent.trim();
+                                        links.appendChild(copy);
+                                        return;
+                                    }
+
+                                    var group = document.createElement('details');
+                                    group.className = 'mm-group';
+                                    var head = document.createElement('summary');
+                                    head.textContent = a.textContent.trim();
+                                    group.appendChild(head);
+
+                                    each(nested.querySelectorAll('a'), function (child) {
+                                        var link = document.createElement('a');
+                                        link.href = child.getAttribute('href') || '/';
+                                        link.textContent = child.textContent.trim();
+                                        group.appendChild(link);
+                                    });
+
+                                    links.appendChild(group);
+                                });
+                            }
+                        }
+                        var setMenu = function (open, moveFocus) {
+                            burger.classList.toggle('open', open);
+                            menu.classList.toggle('open', open);
+                            burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+                            menu.setAttribute('aria-hidden', open ? 'false' : 'true');
+                            document.body.style.overflow = open ? 'hidden' : '';
+                            if (!moveFocus) { return; }
+                            if (open) {
+                                var first = menu.querySelector('a, button');
+                                if (first) { first.focus(); }
+                            } else { burger.focus(); }
+                        };
+                        burger.addEventListener('click', function () { setMenu(!menu.classList.contains('open'), true); });
+                        var close = menu.querySelector('[data-menu-close]');
+                        if (close) { close.addEventListener('click', function () { setMenu(false, true); }); }
+                        each(menu.querySelectorAll('a'), function (a) {
+                            a.addEventListener('click', function () { setMenu(false, false); });
+                        });
+                        document.addEventListener('keydown', function (e) {
+                            if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false, true); }
+                        });
+                    }
+                });
+
+                part(function () {
+                    /* Mark the current page in whatever navigation is on screen. */
+                    var here = window.location.pathname.replace(/\/$/, '');
+                    each(document.querySelectorAll('[data-header] a, .mm-links a, .magna-chrome--footer a'), function (a) {
+                        var href = (a.getAttribute('href') || '').replace(/\/$/, '');
+                        if (href && href === here) { a.setAttribute('aria-current', 'page'); }
+                    });
+                });
+
+                part(function () {
+                    /* Hover prefetch for in-site links. */
+                    var prefetched = {};
+                    var prefetch = function (href) {
+                        if (!href || prefetched[href]) { return; }
+                        prefetched[href] = true;
+                        var l = document.createElement('link');
+                        l.rel = 'prefetch'; l.href = href; l.as = 'document';
+                        document.head.appendChild(l);
+                    };
+                    each(document.querySelectorAll('a[href^="/"]'), function (a) {
+                        var on = function () { prefetch(a.getAttribute('href')); };
+                        a.addEventListener('mouseenter', on, { once: true });
+                        a.addEventListener('touchstart', on, { once: true, passive: true });
+                    });
+                });
+
+                part(function () {
+                    /* Bands arrive rather than snapping in. The hidden state is
+                       gated behind html.reveal, which is set only once the
+                       observer is watching: if anything here fails, or the
+                       engine has no IntersectionObserver, every band simply
+                       stays visible. Bands already on screen are shown first,
+                       so nothing in view blinks out. */
+                    var bands = document.querySelectorAll('main .magna-section');
+                    if (reduced || !('IntersectionObserver' in window)) { return; }
+                    var io = new IntersectionObserver(function (entries) {
+                        for (var i = 0; i < entries.length; i++) {
+                            if (entries[i].isIntersecting) { entries[i].target.classList.add('in'); io.unobserve(entries[i].target); }
+                        }
+                    }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
+                    var viewport = window.innerHeight || root.clientHeight;
+                    each(bands, function (b) {
+                        if (b.getBoundingClientRect().top < viewport) { b.classList.add('in'); } else { io.observe(b); }
+                    });
+                    root.classList.add('reveal');
+                });
             });
         }());
     </script>
