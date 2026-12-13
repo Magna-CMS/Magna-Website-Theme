@@ -3,19 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    {{-- The source sets a full title per page; meta_title carries it verbatim. --}}
-    <title>{{ $seoTitle !== '' ? $seoTitle : ($title !== '' ? $title.' · '.$siteName : $siteName) }}</title>
-    @if($metaDescription !== '')
+    {{-- The head contract (Pages 0.8.0+). What plugins contribute — canonical,
+         Open Graph, Twitter cards, JSON-LD, an uploaded favicon — arrives here
+         already escaped, and $headProvides names which of the tags below it
+         already covers, so each of those stays a FALLBACK, never a second copy.
+         `?? ''` throughout: on an older Pages neither variable exists and the
+         page renders exactly as before. --}}
+    @if(($headHtml ?? '') !== '')
+        {!! $headHtml ?? '' !!}
+    @endif
+    @unless($headProvides['title'] ?? false)
+        {{-- The source sets a full title per page; meta_title carries it verbatim. --}}
+        <title>{{ $seoTitle !== '' ? $seoTitle : ($title !== '' ? $title.' · '.$siteName : $siteName) }}</title>
+    @endunless
+    @if($metaDescription !== '' && ! ($headProvides['description'] ?? false))
         <meta name="description" content="{{ $metaDescription }}">
     @endif
-    @if(count($localeAlternates ?? []) > 1)
+    @if(count($localeAlternates ?? []) > 1 && ! ($headProvides['alternates'] ?? false))
         @foreach($localeAlternates as $alternateLocale => $alternateUrl)
             <link rel="alternate" hreflang="{{ $alternateLocale }}" href="{{ url($alternateUrl) }}">
         @endforeach
     @endif
 
-    {{-- The mark, inline, because a theme cannot ship a file that is served. --}}
+    {{-- The mark, inline, because a theme cannot ship a file that is served.
+         A site with an uploaded icon provides it through the head contract,
+         and then this one is not printed. --}}
+    @unless($headProvides['icon'] ?? false)
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3ClinearGradient id='g' x1='0' y1='0' x2='34' y2='34' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3Cpath d='M17 1 31 9v16l-14 8L3 25V9l14-8Z' stroke='url(%23g)' stroke-width='2.4' fill='rgba(99,102,241,.08)'/%3E%3Cpath d='M10 23V11.5l7 6 7-6V23' stroke='url(%23g)' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+    @endunless
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
