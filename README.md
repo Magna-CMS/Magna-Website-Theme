@@ -1,5 +1,7 @@
 # Kizmath — the Magna CMS website theme
 
+**[Website](https://magna.jrstudios.dev) · [Documentation](https://magna.jrstudios.dev/docs)**
+
 Kizmath is the marketing-site theme for [Magna CMS](https://github.com/Magna-CMS/Magna),
 built as a **native Magna theme**: every page, band and block on the site is
 real page-builder content an editor can select, edit, reorder and delete. The
